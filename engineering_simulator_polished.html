@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Simulator</title>
+  <link rel="icon" href="https://img.icons8.com/external-flat-icons-vectorslab/68/external-engineering-construction-flat-icons-vectorslab.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    header {
+      background: #003366;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    input[type="text"] {
+      padding: 0.6rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 60%;
+    }
+    button {
+      padding: 0.6rem 1.2rem;
+      margin-left: 0.5rem;
+      background: #0066cc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #004c99;
+    }
+    .progress-bar {
+      margin: 1.5rem 0;
+      height: 20px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: #4caf50;
+      transition: width 0.4s ease;
+    }
+    .feedback {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    .hint {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #444;
+      font-style: italic;
+    }
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Engineering Simulator</h1>
+    <p>Maintenance, Reliability & Energy Engineering Challenge</p>
+  </header>
+
+  <div class="container">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="question" id="question"></div>
+    <input type="text" id="answer" placeholder="Type your answer here...">
+    <button onclick="submitAnswer()">Submit</button>
+    <div class="feedback" id="feedback"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <footer>
+    <p>Developed as an Educational & Training Simulator • © 2025</p>
+  </footer>
+
+  <script>
+    const levels = [
+      {q: "If failure rate λ = 0.002 failures/hour, what is MTBF?", a: "500", hint: "MTBF = 1/λ"},
+      {q: "A pump delivers 50 kW to fluid but consumes 60 kW. Efficiency? (%)", a: "83.3", hint: "η = P_out/P_in × 100"},
+      {q: "If demand = 900 kW and supply = 1000 kW, what is energy balance (kW)?", a: "100", hint: "Balance = Supply – Demand"},
+      {q: "Bearing vibration increases from 2 mm/s to 7 mm/s. By how much did it increase?", a: "5", hint: "Δ = Final – Initial"},
+      {q: "If machine uptime = 720 h, downtime = 30 h, what is availability? (%)", a: "96", hint: "A = Uptime / (Uptime + Downtime) × 100"},
+      {q: "Plant has 3 parallel pumps (each reliability 0.8). What is system reliability?", a: "0.992", hint: "R_sys = 1 – (1–R)^n"},
+      {q: "Gas turbine efficiency = 35%, steam cycle efficiency = 30%. Combined cycle efficiency? (%)", a: "54.5", hint: "η_total = η_GT + (1–η_GT)×η_ST"},
+      {q: "Energy theft = 10%, transmission loss = 5%. Delivered efficiency if generation = 100%? (%)", a: "85", hint: "η = (1 – Losses) × 100"}
+    ];
+
+    let current = 0;
+
+    function loadQuestion() {
+      document.getElementById("question").innerText = levels[current].q;
+      document.getElementById("answer").value = "";
+      document.getElementById("feedback").innerText = "";
+      document.getElementById("hint").innerText = "";
+      document.getElementById("progress").style.width = ((current)/levels.length * 100) + "%";
+    }
+
+    function submitAnswer() {
+      const ans = document.getElementById("answer").value.trim();
+      if(ans === levels[current].a){
+        document.getElementById("feedback").innerText = "✅ Correct!";
+        document.getElementById("hint").innerText = "Hint: " + levels[current].hint;
+        current++;
+        if(current < levels.length){
+          setTimeout(loadQuestion, 1200);
+        } else {
+          document.getElementById("question").innerText = "🎉 Congratulations! You completed all levels.";
+          document.getElementById("answer").style.display = "none";
+        }
+      } else {
+        document.getElementById("feedback").innerText = "❌ Incorrect. Try again.";
+      }
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
